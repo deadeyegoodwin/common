@@ -87,7 +87,7 @@ StreamLogger::Log(const std::string& msg, size_t indent, bool endline)
   }
   else {
     std::string imsg(msg);
-    common::Indent(imsg, 2);
+    common::Indent(imsg, indent);
     out_stream_ << imsg;
   }
 
