@@ -54,7 +54,7 @@ StreamLogger::LogTimestamp()
     struct timeval tv;
     gettimeofday(&tv, NULL);
     struct tm tm_time;
-    localtime_r(((time_t*)&(tv.tv_sec)), &tm_time);
+    gmtime_r(((time_t*)&(tv.tv_sec)), &tm_time);
     out_stream_
       << "[" << std::setw(4) << (tm_time.tm_year + 1900)
       << std::setfill('0')
@@ -63,7 +63,7 @@ StreamLogger::LogTimestamp()
       << std::setw(2) << tm_time.tm_hour << ':'
       << std::setw(2) << tm_time.tm_min << ':'
       << std::setw(2) << tm_time.tm_sec << '.'
-      << std::setw(6) << tv.tv_usec << "] ";
+      << std::setw(6) << tv.tv_usec << " UTC] ";
   } break;
   }
 }
